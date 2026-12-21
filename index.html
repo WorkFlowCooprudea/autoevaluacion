@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Autoevaluación de órganos — COOPRUDEA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--morado:#5937CE;--morado-osc:#4128A0;--morado-cl:#EEEAFB;--verde:#0E9F87;--verde-cl:#E3F5F1;--borde:#e0dfd8;--txt:#1a1a18;--gris:#6b6b67;--rojo:#A32D2D}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f5f3;color:var(--txt);min-height:100vh}
+.top-bar{background:#fff;border-bottom:1px solid var(--borde);padding:1rem 1.5rem;display:flex;align-items:center;gap:12px}
+.top-bar h1{font-size:17px;font-weight:600}
+.top-bar p{font-size:13px;color:var(--gris);margin-left:auto}
+.container{max-width:860px;margin:0 auto;padding:1.5rem}
+.card{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.intro h2{font-size:18px;margin-bottom:.5rem}
+.intro p{font-size:14px;line-height:1.6;color:#3d3d3a;margin-bottom:.5rem}
+.intro ul{font-size:14px;line-height:1.6;color:#3d3d3a;margin:.25rem 0 .5rem 1.2rem}
+.datos{font-size:12px;color:var(--gris);line-height:1.5;border-top:1px solid #eceae2;padding-top:.6rem;margin-top:.6rem}
+.aviso{background:#FFF8E6;border:1px solid #FAC775;border-radius:10px;padding:.875rem 1.25rem;font-size:14px;color:#633806;margin-bottom:1rem;line-height:1.5}
+.demo{background:var(--morado-cl);border:1px dashed var(--morado);border-radius:10px;padding:.7rem 1.1rem;font-size:13px;color:var(--morado-osc);margin-bottom:1rem}
+label.lbl{font-size:13px;font-weight:500;color:var(--gris);display:block;margin-bottom:6px}
+.fila{display:flex;gap:8px}
+input[type=text]{flex:1;font-size:15px;padding:9px 12px;border-radius:8px;border:1px solid #d0cfc8;background:#fff;color:var(--txt);outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--morado)}
+.btn{padding:9px 18px;background:var(--morado);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--morado-osc)}
+.btn:disabled{background:#b4b2a9;cursor:not-allowed}
+.msg-ok{font-size:13px;color:#2c6b1a;margin-top:8px;display:none}
+.msg-err{font-size:13px;color:var(--rojo);margin-top:8px;display:none}
+.saludo{font-size:15px;margin-bottom:1rem}
+.progreso{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:.8rem 1.1rem;margin-bottom:1rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.progreso-bar{flex:1;min-width:120px;height:8px;background:#e8e7e0;border-radius:4px;overflow:hidden}
+.progreso-fill{height:100%;width:0;background:var(--morado);border-radius:4px;transition:width .3s}
+.progreso-txt{font-size:13px;color:var(--gris);white-space:nowrap}
+.link-btn{background:none;border:none;color:var(--morado);font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0}
+.parte{border-radius:10px;padding:1rem 1.25rem;margin:1.5rem 0 1rem;color:#fff;background:var(--morado)}
+.parte.p2{background:var(--verde)}
+.parte h3{font-size:16px;margin-bottom:.25rem}
+.parte p{font-size:13.5px;line-height:1.5;opacity:.95}
+.preg{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:1rem 1.25rem;margin-bottom:.625rem;scroll-margin-top:90px}
+.preg.ok{border-color:#a8d8cd;background:#fafdfc}
+.preg.falta{border-color:var(--rojo)}
+.tema{font-size:12px;color:#9b9b96;margin-bottom:4px}
+.preg-texto{font-size:14.5px;line-height:1.55;margin-bottom:.75rem}
+.preg-texto b{color:var(--morado);margin-right:4px}
+.p2 .preg-texto b,.preg[data-parte="2"] .preg-texto b{color:var(--verde)}
+.opciones{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opcion{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:8px 6px;border-radius:8px;border:1px solid var(--borde);background:#fafaf8;font-size:13.5px;text-align:center;transition:all .12s;user-select:none}
+.opcion:hover{border-color:var(--morado)}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion.sel{border-color:var(--morado);background:var(--morado-cl);color:var(--morado-osc);font-weight:600}
+.opcion:focus-within{outline:2px solid var(--morado);outline-offset:1px}
+.justif{margin-top:.7rem;display:none}
+.justif label{font-size:12.5px;color:#633806;display:block;margin-bottom:4px}
+textarea{width:100%;font-family:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid #d0cfc8;resize:vertical;min-height:60px;outline:none}
+.abierta .opc{font-size:12px;color:#9b9b96;margin-left:6px;font-weight:400}
+.btn-enviar{display:block;width:100%;padding:14px;margin-top:1.5rem;font-size:15px}
+.faltan{font-size:13px;color:var(--gris);text-align:center;margin-top:8px}
+.gracias{background:#F0FAE6;border:1px solid #8CC44A;border-radius:10px;padding:2rem 1.5rem;text-align:center}
+.gracias h2{font-size:18px;color:#2c6b1a;margin:.5rem 0}
+.gracias p{font-size:14px;color:#3d3d3a;line-height:1.6}
+details.payload{margin-top:1rem;text-align:left;font-size:12px}
+details.payload pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--borde);border-radius:8px;padding:.75rem;max-height:340px;overflow:auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--txt);color:#fff;padding:12px 24px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.toast.err{background:var(--rojo)}
+.oculto{display:none!important}
+@media(max-width:640px){
+  .container{padding:1rem}
+  .top-bar p{display:none}
+  .opciones{grid-template-columns:repeat(3,1fr)}
+  .fila{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5937CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+  <h1 id="titulo">Autoevaluación de órganos — COOPRUDEA</h1>
+  <p id="top-info"></p>
+</div>
+
+<div class="container" id="app">
+
+  <div class="demo oculto" id="aviso-demo">Modo de prueba: no se consulta ni se guarda nada. Use cualquier cédula para entrar.</div>
+
+  <div class="card intro" id="intro">
+    <h2>Autoevaluación anual</h2>
+    <p>Esta autoevaluación tiene dos partes:</p>
+    <ul>
+      <li><b>Parte 1 · Evaluación individual:</b> usted se califica a sí mismo como integrante del órgano.</li>
+      <li><b>Parte 2 · Funcionamiento del órgano:</b> usted califica cómo trabaja el órgano como equipo.</li>
+    </ul>
+    <p>Cada pregunta se responde con la escala Excelente, Sobresaliente, Bueno, Aceptable o Deficiente. Si marca Aceptable o Deficiente, escriba en una línea por qué. Las preguntas abiertas son opcionales.</p>
+    <p>Sus respuestas se guardan en este navegador mientras responde, así que puede cerrar la página y continuar después desde el mismo enlace.</p>
+    <p class="datos">Sus respuestas se usan solo para la autoevaluación del órgano y se tratan conforme a la política de tratamiento de datos personales de COOPRUDEA. Los resultados los recibe la Secretaría de COOPRUDEA.</p>
+  </div>
+
+  <div class="aviso oculto" id="sin-enlace">Para responder, abra esta página desde el enlace personal que le llegó por correo. Si no lo tiene, escriba a la Secretaría de COOPRUDEA.</div>
+
+  <div class="card" id="cedula-card">
+    <label class="lbl" for="input-cedula">Para empezar, escriba su número de cédula (sin puntos)</label>
+    <div class="fila">
+      <input type="text" id="input-cedula" inputmode="numeric" autocomplete="off" placeholder="Ej: 1234567890" maxlength="15">
+      <button class="btn" id="btn-verificar" type="button">Verificar</button>
+    </div>
+    <div class="msg-ok" id="cedula-ok"></div>
+    <div class="msg-err" id="cedula-err"></div>
+  </div>
+
+  <div id="formulario" class="oculto">
+    <p class="saludo" id="saludo"></p>
+    <div class="progreso" id="progreso">
+      <span class="progreso-txt" id="progreso-txt">0 de 0 respondidas</span>
+      <div class="progreso-bar"><div class="progreso-fill" id="progreso-fill"></div></div>
+      <button class="link-btn" id="btn-siguiente" type="button">Ir a la siguiente sin responder</button>
+    </div>
+    <div id="preguntas"></div>
+    <button class="btn btn-enviar" id="btn-enviar" type="button" disabled>Enviar respuestas</button>
+    <p class="faltan" id="faltan"></p>
+  </div>
+
+  <div id="final" class="oculto"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ===================== CONFIGURACIÓN =====================
+// Pegue aquí las URL de los flujos «Verificar Autoevaluación» y «Recibir Respuestas Autoevaluación».
+const FLOW_VERIFICAR = 'https://default375bc5b111a14cfd9f318b3bd75041.51.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/e19336d578054fe58810e6eea69a3b06/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=ywFR71ZM6lBEofb_x80eooAdRiPyqDw4554F7bB3Thk';
+const FLOW_RECIBIR   = 'https://default375bc5b111a14cfd9f318b3bd75041.51.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/bd6ced699cea4358863d089ee22476c2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=FRHH0qIUul5Flo8Pw6k18APe1Ls4iFH38fZfahUrpKs';
+
+const ESCALA = [
+  {txt:'Excelente', valor:5},
+  {txt:'Sobresaliente', valor:4},
+  {txt:'Bueno', valor:3},
+  {txt:'Aceptable', valor:2},
+  {txt:'Deficiente', valor:1}
+];
+const PIDE_JUSTIFICACION = ['Aceptable', 'Deficiente'];
+
+// Cuestionarios por órgano. El nombre debe ser igual a la opción «Organo» de la lista de Miembros.
+const CUESTIONARIOS = {"Junta de Vigilancia": {"partes": [{"n": 1, "titulo": "Parte 1 · Evaluación individual (preguntas 1 a 19)", "descripcion": "Califíquese a sí mismo como integrante de la Junta de Vigilancia: conocimiento del rol, asistencia, participación, ética y compromiso."}, {"n": 2, "titulo": "Parte 2 · Funcionamiento de la Junta (preguntas 20 a 48)", "descripcion": "Califique cómo trabaja la Junta de Vigilancia como equipo: conformación, reuniones, trabajo en equipo, conflictos de interés y relación con los asociados y la Administración."}], "preguntas": [{"num": 1, "parte": 1, "tipo": "escala", "tema": "Conocimiento del rol y la normativa", "texto": "Entiende su rol, los deberes y responsabilidades que se adquieren como miembro de la Junta de Vigilancia de COOPRUDEA"}, {"num": 2, "parte": 1, "tipo": "escala", "tema": "Conocimiento del rol y la normativa", "texto": "Tiene un conocimiento amplio y suficiente sobre el sentido solidario de la Cooperativa y conoce suficientemente la normatividad relativa a este sector"}, {"num": 3, "parte": 1, "tipo": "escala", "tema": "Conocimiento del rol y la normativa", "texto": "Es notable en las reuniones, el conocimiento que tiene sobre el Estatuto de la Cooperativa, el Código de Buen Gobierno, el reglamento de la Junta de Vigilancia, y demás normatividad que rige a la Cooperativa"}, {"num": 4, "parte": 1, "tipo": "escala", "tema": "Conocimiento del rol y la normativa", "texto": "Conoce y entiende sobre el control social y el acuerdo cooperativo, con observancia de la Constitución, de la Ley, el Estatuto y la normatividad vigente."}, {"num": 5, "parte": 1, "tipo": "escala", "tema": "Asistencia y preparación", "texto": "Asiste cumplidamente a todas las reuniones"}, {"num": 6, "parte": 1, "tipo": "escala", "tema": "Asistencia y preparación", "texto": "Llega lo suficientemente informado y preparado a las reuniones para tomar decisiones de manera responsable y eficiente"}, {"num": 7, "parte": 1, "tipo": "escala", "tema": "Participación y aporte en las reuniones", "texto": "Las ideas que presenta están soportadas en las funciones como integrante del ente de control y vigilancia"}, {"num": 8, "parte": 1, "tipo": "escala", "tema": "Participación y aporte en las reuniones", "texto": "Expresa abiertamente su opinión, es convincente y argumenta con sentido sus puntos de vista"}, {"num": 9, "parte": 1, "tipo": "escala", "tema": "Participación y aporte en las reuniones", "texto": "Participa en las discusiones de manera activa, objetiva y constructiva, buscando cumplir con los objetivos y lineamientos del control social para la Cooperativa"}, {"num": 10, "parte": 1, "tipo": "escala", "tema": "Participación y aporte en las reuniones", "texto": "Tiene la capacidad de mediar y se comunica de manera asertiva con los demás miembros de la Junta de Vigilancia"}, {"num": 11, "parte": 1, "tipo": "escala", "tema": "Ética, alcance del rol y confidencialidad", "texto": "Como miembro de la Junta de Vigilancia promueve y transmite comportamientos éticos durante la reunión y por fuera de ella"}, {"num": 12, "parte": 1, "tipo": "escala", "tema": "Ética, alcance del rol y confidencialidad", "texto": "Defiende los intereses de COOPRUDEA por encima de los particulares"}, {"num": 13, "parte": 1, "tipo": "escala", "tema": "Ética, alcance del rol y confidencialidad", "texto": "Tiene claro el alcance de su rol y evita involucrarse más de lo debido en los asuntos que le corresponden a la Administración"}, {"num": 14, "parte": 1, "tipo": "escala", "tema": "Participación y aporte en las reuniones", "texto": "Es exigente en cuanto a los análisis y los detalles requeridos para tomar decisiones y brindar recomendaciones desde el control social a la administración y demás organismos de la Cooperativa"}, {"num": 15, "parte": 1, "tipo": "escala", "tema": "Compromiso y disponibilidad", "texto": "Es disciplinado en cuanto a los compromisos que se le asignan por fuera de la reunión"}, {"num": 16, "parte": 1, "tipo": "escala", "tema": "Compromiso y disponibilidad", "texto": "Cuenta con el tiempo necesario para cumplir con sus funciones como miembro de la Junta de Vigilancia"}, {"num": 17, "parte": 1, "tipo": "escala", "tema": "Compromiso y disponibilidad", "texto": "Es un vocero positivo ante los asociados y demás grupos de interés por fuera de la Junta de Vigilancia"}, {"num": 18, "parte": 1, "tipo": "escala", "tema": "Compromiso y disponibilidad", "texto": "Participa activamente de los procesos de evaluación y autoevaluación definidos, respecto a la dinámica de funcionamiento de la Junta de Vigilancia"}, {"num": 19, "parte": 1, "tipo": "escala", "tema": "Ética, alcance del rol y confidencialidad", "texto": "Guarda reserva de la información privilegiada que conoce en su calidad de miembro de la Junta de Vigilancia de COOPRUDEA"}, {"num": 49, "parte": 1, "tipo": "abierta", "texto": "Aspectos a destacar del funcionamiento de la Junta de Vigilancia desde la individualidad de sus miembros"}, {"num": 50, "parte": 1, "tipo": "abierta", "texto": "Aspectos generales por mejorar en el funcionamiento de la Junta de Vigilancia desde la individualidad de sus miembros"}, {"num": 20, "parte": 2, "tipo": "escala", "tema": "Conformación de la Junta", "texto": "El proceso para el nombramiento y posesión como miembros de la Junta de Vigilancia fue el adecuado"}, {"num": 21, "parte": 2, "tipo": "escala", "tema": "Conformación de la Junta", "texto": "Hay un equilibrio entre los perfiles que conforman la Junta de Vigilancia, se complementan y estos se ajustan a lo establecido en la normatividad vigente"}, {"num": 22, "parte": 2, "tipo": "escala", "tema": "Conformación de la Junta", "texto": "Las habilidades y competencias que suman los miembros de la Junta de Vigilancia, favorece su cohesión como equipo y complementan el buen gobierno de Cooprudea"}, {"num": 23, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "La convocatoria a las reuniones se realiza con oportunidad, respetando lo establecido en el Estatuto y/o reglamento de la Junta de Vigilancia, incluyendo el lugar, hora, tipo de reunión y orden del día"}, {"num": 24, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "La información requerida para la efectiva realización de la reunión citada es enviada con suficiente anticipación y los miembros llegan lo suficientemente informados para tratar los temas"}, {"num": 25, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "La periodicidad de las reuniones ordinarias es la adecuada para realizar un seguimiento efectivo y oportuno a los asuntos que son de su resorte"}, {"num": 26, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "La frecuencia de las reuniones extraordinarias responde a necesidades eventuales de la Junta de Vigilancia y no a la falta de efectividad en el análisis y toma de decisiones de reuniones ordinarias"}, {"num": 27, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "Antes de iniciar la reunión se valida que se cuente con el quórum para sesionar y tomar decisiones de manera válida"}, {"num": 28, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "La participación de miembros suplentes, e invitados, es oportuna y agrega valor en las reuniones"}, {"num": 29, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "Se tiene definido el término de duración de las sesiones, lo considera adecuado y se respeta"}, {"num": 30, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "Las intervenciones de los miembros de la Junta de Vigilancia permiten un buen desarrollo de la reunión"}, {"num": 31, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "Se asegura que las reuniones tengan un balance apropiado para abarcar los temas claves de forma eficiente"}, {"num": 32, "parte": 2, "tipo": "escala", "tema": "Planeación y organización de las reuniones", "texto": "La Junta de Vigilancia tiene un plan anual de trabajo definido y socializado para la realización del control social y el cumplimiento de sus funciones estatutarias"}, {"num": 33, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "Durante la reunión se dedica un espacio para revisar el cumplimiento de los temas pendientes de seguimiento y se cumple además con estas tareas"}, {"num": 34, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "Se pueden expresar abiertamente las ideas y propuestas a la hora de tomar una decisión"}, {"num": 35, "parte": 2, "tipo": "escala", "tema": "Relación con asociados, formación y apoyo", "texto": "La Junta de Vigilancia responde oportunamente y es proactiva ante los reclamos, solicitudes e inquietudes de los asociados"}, {"num": 36, "parte": 2, "tipo": "escala", "tema": "Trabajo en equipo, roles y comunicación", "texto": "La comunicación entre los miembros de la Junta de Vigilancia y la Administración fluye de manera efectiva"}, {"num": 37, "parte": 2, "tipo": "escala", "tema": "Trabajo en equipo, roles y comunicación", "texto": "La Junta de Vigilancia como órgano de control social, realmente trabaja como un equipo cohesionado"}, {"num": 38, "parte": 2, "tipo": "escala", "tema": "Trabajo en equipo, roles y comunicación", "texto": "El presidente actúa como un facilitador de la agenda y la dinámica para la gestión eficiente del control social"}, {"num": 39, "parte": 2, "tipo": "escala", "tema": "Trabajo en equipo, roles y comunicación", "texto": "La labor del secretario (a) de la secretaria de la Junta de Vigilancia se realiza de forma adecuada"}, {"num": 40, "parte": 2, "tipo": "escala", "tema": "Independencia y conflictos de interés", "texto": "Los miembros de la Junta de Vigilancia evitan a toda costa la coadministración"}, {"num": 41, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "En la Junta de Vigilancia prevalece el consenso para la efectividad y el registro de los resultados del control social realizado"}, {"num": 42, "parte": 2, "tipo": "escala", "tema": "Independencia y conflictos de interés", "texto": "Es claro en qué situaciones se representa un conflicto de intereses para un miembro de la Junta de Vigilancia, así como el procedimiento que debe emplearse para gestionarlo"}, {"num": 43, "parte": 2, "tipo": "escala", "tema": "Independencia y conflictos de interés", "texto": "Cuando se presentan ocasiones donde surgen situaciones con potencial de generar un conflicto de interés, se declara de manera oportuna"}, {"num": 44, "parte": 2, "tipo": "escala", "tema": "Trabajo en equipo, roles y comunicación", "texto": "Es claro el rol y la participación de los suplentes en el momento de tomar decisiones"}, {"num": 45, "parte": 2, "tipo": "escala", "tema": "Relación con asociados, formación y apoyo", "texto": "Es posible contar con la participación de expertos cuando se requiere ampliar información y aspectos generales del funcionamiento de la cooperativa"}, {"num": 46, "parte": 2, "tipo": "escala", "tema": "Relación con asociados, formación y apoyo", "texto": "Los miembros de la Junta de Vigilancia participan activamente en las actividades de formación brindadas por la Cooperativa, en favor de potencializar el funcionamiento de la Junta de Vigilancia"}, {"num": 47, "parte": 2, "tipo": "escala", "tema": "Relación con asociados, formación y apoyo", "texto": "Hay disposición de la Junta de Vigilancia para participar por fuera de las sesiones en otros espacios y actividades de la cooperativa"}, {"num": 48, "parte": 2, "tipo": "escala", "tema": "Dinámica y desarrollo de las sesiones", "texto": "Las actas responden a los atributos establecidos para su elaboración, quedan claramente expresadas las decisiones adoptadas y son enviadas de forma oportuna para su aprobación."}, {"num": 51, "parte": 2, "tipo": "abierta", "texto": "Aspectos a destacar del funcionamiento de la Junta de Vigilancia"}, {"num": 52, "parte": 2, "tipo": "abierta", "texto": "Aspectos por mejorar en el funcionamiento de la Junta de Vigilancia"}, {"num": 53, "parte": 2, "tipo": "abierta", "texto": "¿Qué puede hacer la Administración de Cooprudea para hacer eficiente la gestión de la Junta de Vigilancia?"}, {"num": 54, "parte": 2, "tipo": "abierta", "texto": "Sugerencias a la Administración para el envío de información concerniente al control social"}, {"num": 55, "parte": 2, "tipo": "abierta", "texto": "Relacione los temas en los que considera sería pertinente formar a los miembros de la Junta de Vigilancia, para ejercer aún mejor sus funciones"}]}};
+// =========================================================
+
+const params = new URLSearchParams(location.search);
+const TOKEN = (params.get('t') || '').trim();
+const DEMO = params.get('demo') === '1';
+
+let sesion = null;          // {cedula, nombre, organo, periodo}
+let cuestionario = null;    // {organo, partes:[...], preguntas:[...]}
+let resp = {};              // num -> {respuesta, justificacion}
+
+const $ = id => document.getElementById(id);
+const deOrgano = o => (/^consejo/i.test(o) ? 'del ' : 'de la ') + o;
+
+function toast(msg, tipo){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (tipo || '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.className = 'toast', 3500);
+}
+
+// ---------- Borrador en el navegador ----------
+function claveBorrador(){ return 'autoeval_' + (TOKEN || 'demo'); }
+function guardarBorrador(){
+  try{ localStorage.setItem(claveBorrador(), JSON.stringify(resp)); }catch(e){}
+}
+function leerBorrador(){
+  try{ return JSON.parse(localStorage.getItem(claveBorrador()) || '{}') || {}; }catch(e){ return {}; }
+}
+function borrarBorrador(){
+  try{ localStorage.removeItem(claveBorrador()); }catch(e){}
+}
+
+// ---------- Inicio ----------
+function iniciar(){
+  if(DEMO) $('aviso-demo').classList.remove('oculto');
+  if(!TOKEN && !DEMO){
+    $('sin-enlace').classList.remove('oculto');
+    $('cedula-card').classList.add('oculto');
+    return;
+  }
+  $('input-cedula').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^0-9]/g, ''); });
+  $('input-cedula').addEventListener('keydown', e => { if(e.key === 'Enter') verificar(); });
+  $('btn-verificar').addEventListener('click', verificar);
+  $('btn-enviar').addEventListener('click', enviar);
+  $('btn-siguiente').addEventListener('click', irASiguiente);
+}
+
+function mostrarError(txt){
+  const e = $('cedula-err');
+  e.textContent = txt;
+  e.style.display = 'block';
+}
+
+async function verificar(){
+  const cedula = $('input-cedula').value.trim();
+  $('cedula-err').style.display = 'none';
+  $('cedula-ok').style.display = 'none';
+  if(!cedula){ mostrarError('Escriba su número de cédula.'); return; }
+
+  const btn = $('btn-verificar');
+  btn.disabled = true; btn.textContent = 'Verificando…';
+  let data;
+  try{
+    if(DEMO){
+      data = {ok:true, nombre:'Miembro de prueba', organo:Object.keys(CUESTIONARIOS)[0], periodo:new Date().getFullYear()};
+    }else{
+      const res = await fetch(FLOW_VERIFICAR, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({token:TOKEN, cedula})
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      data = await res.json();
+    }
+  }catch(e){
+    mostrarError('No fue posible verificar la cédula. Revise su conexión e intente de nuevo.');
+    btn.disabled = false; btn.textContent = 'Verificar';
+    return;
+  }
+  btn.disabled = false; btn.textContent = 'Verificar';
+
+  const ok = data && (data.ok === true || data.ok === 'true');
+  if(!ok){
+    if(data && data.motivo === 'ya_respondio'){
+      mostrarError('Usted ya envió su autoevaluación. Gracias por responder.');
+    }else{
+      mostrarError('La cédula no coincide con este enlace. Revise el número o use el enlace que le llegó por correo.');
+    }
+    return;
+  }
+  if(!CUESTIONARIOS[data.organo]){
+    mostrarError('Todavía no hay cuestionario para ' + (data.organo || 'su órgano') + '. Escriba a la Secretaría de COOPRUDEA.');
+    return;
+  }
+  sesion = {cedula, nombre:data.nombre || '', organo:data.organo, periodo:Number(data.periodo) || new Date().getFullYear()};
+  cuestionario = CUESTIONARIOS[data.organo];
+  resp = leerBorrador();
+  $('cedula-card').classList.add('oculto');
+  $('intro').classList.add('oculto');
+  $('titulo').textContent = 'Autoevaluación ' + deOrgano(sesion.organo) + ' — COOPRUDEA';
+  $('top-info').textContent = 'Periodo ' + sesion.periodo;
+  $('saludo').textContent = (sesion.nombre ? 'Hola, ' + sesion.nombre + '. ' : '') +
+    'Esta es la autoevaluación ' + sesion.periodo + ' ' + deOrgano(sesion.organo) + '.';
+  pintar();
+  $('formulario').classList.remove('oculto');
+  if(Object.keys(resp).length) toast('Recuperamos las respuestas que ya había marcado.');
+}
+
+// ---------- Cuestionario ----------
+function pintar(){
+  const cont = $('preguntas');
+  cont.innerHTML = '';
+  cuestionario.partes.forEach(parte => {
+    const h = document.createElement('div');
+    h.className = 'parte' + (parte.n === 2 ? ' p2' : '');
+    const h3 = document.createElement('h3'); h3.textContent = parte.titulo;
+    const p = document.createElement('p'); p.textContent = parte.descripcion;
+    h.append(h3, p);
+    cont.appendChild(h);
+    cuestionario.preguntas.filter(q => q.parte === parte.n).forEach(q => cont.appendChild(tarjeta(q)));
+  });
+  actualizar();
+}
+
+function tarjeta(q){
+  const card = document.createElement('div');
+  card.className = 'preg' + (q.tipo === 'abierta' ? ' abierta' : '');
+  card.id = 'q' + q.num;
+  card.dataset.parte = q.parte;
+  const r = resp[q.num] || {};
+
+  if(q.tema){
+    const t = document.createElement('div'); t.className = 'tema'; t.textContent = q.tema;
+    card.appendChild(t);
+  }
+  const texto = document.createElement('div');
+  texto.className = 'preg-texto';
+  if(q.tipo === 'escala'){
+    const b = document.createElement('b'); b.textContent = q.num + '.';
+    texto.append(b, document.createTextNode(q.texto));
+  }else{
+    texto.textContent = q.texto;
+    const o = document.createElement('span'); o.className = 'opc'; o.textContent = '(opcional)';
+    texto.appendChild(o);
+  }
+  card.appendChild(texto);
+
+  if(q.tipo === 'abierta'){
+    const ta = document.createElement('textarea');
+    ta.setAttribute('aria-label', q.texto);
+    ta.maxLength = 2000;
+    ta.value = r.respuesta || '';
+    ta.addEventListener('input', () => {
+      resp[q.num] = {respuesta: ta.value};
+      if(!ta.value.trim()) delete resp[q.num];
+      guardarBorrador();
+    });
+    card.appendChild(ta);
+    return card;
+  }
+
+  const ops = document.createElement('div');
+  ops.className = 'opciones';
+  ops.setAttribute('role', 'radiogroup');
+  ops.setAttribute('aria-label', 'Pregunta ' + q.num);
+  ESCALA.forEach(e => {
+    const lab = document.createElement('label');
+    lab.className = 'opcion' + (r.respuesta === e.txt ? ' sel' : '');
+    const inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'r' + q.num; inp.value = e.txt; inp.checked = r.respuesta === e.txt;
+    inp.addEventListener('change', () => elegir(q, e.txt, card));
+    lab.append(inp, document.createTextNode(e.txt));
+    ops.appendChild(lab);
+  });
+  card.appendChild(ops);
+
+  const jw = document.createElement('div');
+  jw.className = 'justif';
+  const jl = document.createElement('label');
+  jl.textContent = '¿Por qué? Escriba una línea (obligatorio para Aceptable o Deficiente)';
+  jl.htmlFor = 'j' + q.num;
+  const ja = document.createElement('textarea');
+  ja.id = 'j' + q.num; ja.maxLength = 1000; ja.style.minHeight = '44px';
+  ja.value = r.justificacion || '';
+  ja.addEventListener('input', () => {
+    if(resp[q.num]) resp[q.num].justificacion = ja.value;
+    guardarBorrador();
+    actualizar();
+  });
+  jw.append(jl, ja);
+  card.appendChild(jw);
+  if(PIDE_JUSTIFICACION.includes(r.respuesta)) jw.style.display = 'block';
+  return card;
+}
+
+function elegir(q, txt, card){
+  const prev = resp[q.num] || {};
+  resp[q.num] = {respuesta: txt, justificacion: prev.justificacion || ''};
+  card.querySelectorAll('.opcion').forEach(l => l.classList.toggle('sel', l.querySelector('input').value === txt));
+  card.querySelector('.justif').style.display = PIDE_JUSTIFICACION.includes(txt) ? 'block' : 'none';
+  card.classList.remove('falta');
+  guardarBorrador();
+  actualizar();
+}
+
+function completa(q){
+  const r = resp[q.num];
+  if(!r || !r.respuesta) return false;
+  if(PIDE_JUSTIFICACION.includes(r.respuesta) && !(r.justificacion || '').trim()) return false;
+  return true;
+}
+
+function actualizar(){
+  const escala = cuestionario.preguntas.filter(q => q.tipo === 'escala');
+  const listas = escala.filter(completa).length;
+  const total = escala.length;
+  escala.forEach(q => $('q' + q.num).classList.toggle('ok', completa(q)));
+  $('progreso-txt').textContent = listas + ' de ' + total + ' respondidas';
+  $('progreso-fill').style.width = Math.round(listas / total * 100) + '%';
+  $('btn-enviar').disabled = listas < total;
+  $('btn-siguiente').style.display = listas < total ? '' : 'none';
+  const faltan = total - listas;
+  $('faltan').textContent = faltan ? 'Faltan ' + faltan + (faltan === 1 ? ' pregunta' : ' preguntas') + ' por completar para poder enviar.' : 'Todo listo. Revise y envíe sus respuestas.';
+}
+
+function irASiguiente(){
+  const q = cuestionario.preguntas.find(x => x.tipo === 'escala' && !completa(x));
+  if(!q) return;
+  const card = $('q' + q.num);
+  card.classList.add('falta');
+  card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------- Envío ----------
+async function enviar(){
+  const pendiente = cuestionario.preguntas.find(q => q.tipo === 'escala' && !completa(q));
+  if(pendiente){ irASiguiente(); toast('Faltan preguntas por completar.', 'err'); return; }
+
+  const btn = $('btn-enviar');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+
+  const respuestas = cuestionario.preguntas
+    .filter(q => q.tipo === 'escala' || (resp[q.num] && resp[q.num].respuesta.trim()))
+    .map(q => {
+      const r = resp[q.num];
+      const esc = ESCALA.find(e => e.txt === r.respuesta);
+      return {
+        num: q.num,
+        tipo: q.tipo,
+        parte: 'Parte ' + q.parte,
+        tema: q.tema || 'Pregunta abierta',
+        pregunta: q.texto,
+        respuesta: q.tipo === 'escala' ? r.respuesta : r.respuesta.trim(),
+        valor: q.tipo === 'escala' ? esc.valor : null,
+        justificacion: q.tipo === 'escala' && PIDE_JUSTIFICACION.includes(r.respuesta) ? (r.justificacion || '').trim() : ''
+      };
+    });
+
+  const payload = {
+    token: TOKEN,
+    cedula: sesion.cedula,
+    nombre: sesion.nombre,
+    organo: sesion.organo,
+    periodo: sesion.periodo,
+    fechaEnvio: new Date().toISOString(),
+    respuestas
+  };
+
+  let data = {ok:true};
+  try{
+    if(!DEMO){
+      const res = await fetch(FLOW_RECIBIR, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      try{ data = await res.json(); }catch(e){ data = {ok:true}; }
+    }
+  }catch(e){
+    toast('No fue posible enviar. Sus respuestas siguen guardadas; intente de nuevo.', 'err');
+    btn.disabled = false; btn.textContent = 'Enviar respuestas';
+    return;
+  }
+  if(data && (data.ok === false || data.ok === 'false')){
+    const msg = data.motivo === 'ya_respondio' ? 'Su autoevaluación ya se había recibido antes.' : 'No fue posible guardar sus respuestas. Intente de nuevo.';
+    toast(msg, 'err');
+    btn.disabled = false; btn.textContent = 'Enviar respuestas';
+    if(data.motivo !== 'ya_respondio') return;
+  }
+
+  borrarBorrador();
+  $('formulario').classList.add('oculto');
+  const fin = $('final');
+  fin.classList.remove('oculto');
+  fin.innerHTML = '';
+  const g = document.createElement('div');
+  g.className = 'gracias';
+  g.innerHTML = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  const h = document.createElement('h2'); h.textContent = '¡Gracias! Recibimos su autoevaluación';
+  const p = document.createElement('p'); p.textContent = 'Le llegará un correo de confirmación. Ya puede cerrar esta página.';
+  g.append(h, p);
+  if(DEMO){
+    const d = document.createElement('details'); d.className = 'payload'; d.open = true;
+    const s = document.createElement('summary'); s.textContent = 'Modo de prueba: esto es lo que se enviaría al flujo';
+    const pre = document.createElement('pre'); pre.textContent = JSON.stringify(payload, null, 2);
+    d.append(s, pre); g.appendChild(d);
+    console.log(payload);
+  }
+  fin.appendChild(g);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+iniciar();
+</script>
+</body>
+</html>
